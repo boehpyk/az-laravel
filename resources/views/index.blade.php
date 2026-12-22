@@ -17,7 +17,7 @@
                     <div class="concerts-list">
                         @foreach ($events as $event)
                             @php
-                                $tickets_url = base64_decode($event->tickets_url)
+                                $tickets_url = base64_decode((string) $event->tickets_url)
                             @endphp
 
 

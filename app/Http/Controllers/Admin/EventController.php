@@ -141,7 +141,7 @@ class EventController extends Controller
         else {
             $event->date_end = null;
         }
-        $event->tickets_url = base64_encode($request->input('tickets_url'));
+        $event->tickets_url = base64_encode((string) $request->input('tickets_url'));
         $event->save();
 
         $file_handler = new EventFiles($request, $event);

@@ -3,12 +3,12 @@
 
 <head>
     <meta charset="utf-8">
-    <title>{{ $seo->title }}</title>
-    <meta name="description" content="{{ $seo->description }}" />
-    <meta name="keywords" content="{{ $seo->keywords }}" />
+    <title>{{ $seo->title ?? '' }}</title>
+    <meta name="description" content="{{ $seo->description ?? '' }}" />
+    <meta name="keywords" content="{{ $seo->keywords ?? '' }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="{{ $seo->title }}" />
-    <meta property="og:description" content="{{ $seo->description }}" />
+    <meta property="og:title" content="{{ $seo->title ?? '' }}" />
+    <meta property="og:description" content="{{ $seo->description ?? '' }}" />
     <meta property="og:url" content="http://animaljazz.com/" />
     <meta property="og:image" content="{{ asset('assets/band-photo-vk.jpg') }}" />
     <meta property="vk:image" content="{{ asset('assets/band-photo-vk.jpg') }}" />
@@ -75,7 +75,7 @@
 {{--            </div>--}}
 {{--        </div>--}}
 
-        @if ($magicline->is_publish === 'yes')
+        @if (($magicline->is_publish ?? 'no') === 'yes')
         <section class="header-section__top-links">
             <ul class="top-links__container">
                 <li>
@@ -187,7 +187,7 @@
 @yield('content')
 
 
-@if (count($links) > 0)
+@if (count($links ?? []) > 0)
 <section class="links">
     @foreach($links as $link)
         <article class="links-item">

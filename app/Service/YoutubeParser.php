@@ -139,7 +139,6 @@ class YoutubeParser
         $resp = curl_exec($curl);
         $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         $err  = curl_error($curl);
-        curl_close($curl);
 
         if ($resp === false or $err) {
             $this->last_error = 'curl error: ' . ($err ?: 'unknown');

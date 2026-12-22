@@ -36,7 +36,11 @@ class Event extends Model
      * The date are automatically converted into Carbon format
      * @var array
      */
-    protected $dates = ['date_begin', 'date_end'];
+    // Explicit format keeps the /api/events output identical to what it was on Laravel 6.
+    protected $casts = [
+        'date_begin' => 'datetime:Y-m-d H:i:s',
+        'date_end'   => 'datetime:Y-m-d H:i:s',
+    ];
 
     /**
      * gets russian month of given date

@@ -36,9 +36,9 @@ class SEOController extends Controller
     {
         $seo = SEO::get()->first();
 
-        $seo->title         = $seo->keywords      = trim(filter_var($request->input('title'), FILTER_SANITIZE_STRING));
-        $seo->description   = trim(filter_var($request->input('description'), FILTER_SANITIZE_STRING));
-        $seo->keywords      = trim(filter_var($request->input('keywords'), FILTER_SANITIZE_STRING));
+        $seo->title         = $seo->keywords      = trim(strip_tags((string) $request->input('title')));
+        $seo->description   = trim(strip_tags((string) $request->input('description')));
+        $seo->keywords      = trim(strip_tags((string) $request->input('keywords')));
         $seo->save();
 
 

@@ -1,6 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\APIController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -12,7 +13,7 @@ use Illuminate\Http\Request;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-Route::get('/events', 'APIController@events')->name('events_list')->defaults('archive', false);
+Route::get('/events', [APIController::class, 'events'])->name('events_list')->defaults('archive', false);
 
 
 //Route::middleware('auth:api')->get('/user', function (Request $request) {

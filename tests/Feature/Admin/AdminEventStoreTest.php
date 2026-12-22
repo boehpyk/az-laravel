@@ -28,7 +28,7 @@ class AdminEventStoreTest extends TestCase
      */
     public function testSimpleUserCannotAccessAdminArea()
     {
-        $user = factory(User::class)->make();
+        $user = User::factory()->make();
         $response = $this->actingAs($user)->post('/admin/events/create');
         $response->assertStatus(403);
     }
@@ -40,7 +40,7 @@ class AdminEventStoreTest extends TestCase
      */
     public function testSuperAdminUserCanAccessAdminArea()
     {
-        $user = factory(User::class)->create([
+        $user = User::factory()->create([
             'type'      => 'supaBoss',
         ]);
 

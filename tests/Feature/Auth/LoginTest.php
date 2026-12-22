@@ -31,7 +31,7 @@ class LoginTest extends TestCase
      */
     public function testLoginedUserCannotViewLoginForm()
     {
-        $user = factory(User::class)->make();
+        $user = User::factory()->make();
         $response = $this->actingAs($user)->get('/login');
         $response->assertRedirect('/home');
     }
@@ -42,7 +42,7 @@ class LoginTest extends TestCase
      */
     public function testUserCanLoginWithCorrectCredentials()
     {
-        $user = factory(User::class)->create([
+        $user = User::factory()->create([
             'password'  => bcrypt($password = 'i-love-laravel'),
             'type'      => 'TestUser',
         ]);
@@ -60,7 +60,7 @@ class LoginTest extends TestCase
      */
     public function testUserCannotLoginWithWrongCredentials()
     {
-        $user = factory(User::class)->create([
+        $user = User::factory()->create([
             'password' => bcrypt('i-love-laravel'),
             'type'      => 'TestUser',
         ]);
@@ -79,7 +79,7 @@ class LoginTest extends TestCase
 
     public function testRememberMeFunctionality()
     {
-        $user = factory(User::class)->create([
+        $user = User::factory()->create([
             'id' => random_int(1, 100),
             'password' => bcrypt($password = 'i-love-laravel'),
         ]);
@@ -94,7 +94,7 @@ class LoginTest extends TestCase
         $response->assertCookie(Auth::guard()->getRecallerName(), vsprintf('%s|%s|%s', [
             $user->id,
             $user->getRememberToken(),
-            $user->password,
+            Auth::guard()->hashPasswordForCookie($user->password),
         ]));
         $this->assertAuthenticatedAs($user);
     }

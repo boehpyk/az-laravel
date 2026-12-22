@@ -35,9 +35,9 @@ class MagiclineController extends Controller
     {
         $content = Magicline::get()->first();
 
-        $content->link          = trim(filter_var($request->input('link'), FILTER_SANITIZE_STRING));
-        $content->text          = trim(filter_var($request->input('text'), FILTER_SANITIZE_STRING));
-        $content->is_publish    = trim(filter_var($request->input('is_publish'), FILTER_SANITIZE_STRING));
+        $content->link          = trim(strip_tags((string) $request->input('link')));
+        $content->text          = trim(strip_tags((string) $request->input('text')));
+        $content->is_publish    = trim(strip_tags((string) $request->input('is_publish')));
         $content->save();
 
 
