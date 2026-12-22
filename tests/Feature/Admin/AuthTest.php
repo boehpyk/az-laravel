@@ -29,7 +29,7 @@ class AuthTest extends TestCase
      */
     public function testSimpleUserCannotAccessAdminArea()
     {
-        $user = factory(User::class)->make();
+        $user = User::factory()->make();
         $response = $this->actingAs($user)->get('/admin');
         $response->assertStatus(403);
     }
@@ -41,7 +41,7 @@ class AuthTest extends TestCase
      */
     public function testSuperAdminUserCannotAccessAdminArea()
     {
-        $user = factory(User::class)->create([
+        $user = User::factory()->create([
             'type'      => 'supaBoss',
         ]);
 

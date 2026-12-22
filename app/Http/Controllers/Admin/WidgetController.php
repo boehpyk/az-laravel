@@ -46,7 +46,7 @@ class WidgetController extends Controller
     {
         $widget = new Widget();
         $widget->title = $request->input('title');
-        $widget->code  = base64_encode($request->input('code'));
+        $widget->code  = base64_encode((string) $request->input('code'));
 
         $widget->save();
 
@@ -80,7 +80,7 @@ class WidgetController extends Controller
     {
         $widget = Widget::find($id);
         $widget->title = $request->input('title');
-        $widget->code = base64_encode($request->input('code'));
+        $widget->code = base64_encode((string) $request->input('code'));
         $widget->is_publish = $request->input('is_publish');
         $widget->save();
 

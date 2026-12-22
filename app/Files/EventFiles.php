@@ -11,8 +11,8 @@ namespace App\Files;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image as ImageFacade;
-use Intervention\Image\Image;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 use App\Event;
 
 class EventFiles
@@ -94,28 +94,11 @@ class EventFiles
         }
     }
 
-    /**
-     * Resizes public image to dimensions needed for show on event page and events lists
-     * @return void
-     */
     private function makePublicCover()
     {
-        $image = ImageFacade::make($this->absolute_public_path . '/' . $this->filename);
-
-        if ($image->width() >= $image->height()) {
-            $image->resize(null, $this->max_public_height, function ($constraint) {
-                $constraint->aspectRatio();
-                $constraint->upsize();
-            });
-        }
-        else {
-            $image->resize($this->max_public_width, null, function ($constraint) {
-                $constraint->aspectRatio();
-                $constraint->upsize();
-            });
-        }
-        $image->crop($this->max_public_width, $this->max_public_height);
-        $image->save();
+        ImageManager::usingDriver(Driver::class)
+            ->decodePath($this->absolute_public_path . '/' . $this->filename)
+            ->coverDown($this->max_public_width, $this->max_public_height)
+            ->save();
     }
-
 }

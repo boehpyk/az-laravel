@@ -23,7 +23,7 @@ class ForgotPasswordTest extends TestCase
     {
         Notification::fake();
 
-        $user = factory(User::class)->create();
+        $user = User::factory()->create();
 
         $response = $this->post('/password/email', [
             'email' => $user->email,
